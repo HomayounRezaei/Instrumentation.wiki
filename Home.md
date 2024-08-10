@@ -1,109 +1,38 @@
-# 1. Setting up LM50 temperature sensor
-## _For this part, you need to set up an analog-to-digital converter (ADC). First, it is necessary to start this unit by searching on the Internet. Then do the following._
+# Setting up the distance measuring sensor CNY70
+## Tasks
+**1. Start the sensor with a 5V power supply and set the voltage output between 0 and 10mm.**
 
-### Tasks
-_1. According to the datasheet of the sensor, specify the parameters of the measurement range, sensitivity, accuracy, and power supply and output bases._
+**2. Fit the best possible curve using cftool and get its equation.**
 
-_2. Write a program that measures the temperature from -20 to 60 degrees Celsius with the highest possible accuracy and shows it on the screen with two decimal places. (The ADC reference voltage should be 5 volts)_
+**3. Write a program that displays the distance in millimeters with 2 decimal places on the LCD. Display in Proteus.**
 
-_3. What is the accuracy and resolution of the temperature measurement system you designed, and analyze whether these two parameters are limited to the sensor or to the microcontroller?_
+**4. How accurate is your measurement?**
 
 ***
+
 1.
 
-Measurement range: +125 to -40 degrees Celsius
+![image](https://github.com/user-attachments/assets/0324d755-7d17-446c-94b8-61b976cb530e)
 
-Sensitivity: 10mV/°C
+Now we get the voltage output between 0 and 10 mm:
 
-Accuracy: ±2 degrees Celsius
-
-**Power and output bases:**
-
-Vcc: 5 volts
-
-GND: Ground
-
-Vout: analog output that is connected to the ADC input of the microcontroller
+| **Volt** | 0.1400 | 0.1600 | 0.1870 | 0.2600 | 0.6200 | 1 | 1.3800 | 1.7300 | 2.0600 | 2.3700 | 2.6700 | 2.9600 | 3.2400 | 3.5100 | 3.7700 | 4.0300 | 4.2800 | 4.5200 | 4.7600 | 5 |
+|----------|--------|--------|--------|--------|--------|---|--------|--------|--------|--------|--------|--------|--------|--------|--------|--------|--------|--------|--------|--------|
+| **Distance** | 0.5000 | 1 | 1.5000 | 2 | 2.5000 | 3 | 3.5000 | 4 | 4.5000 | 5 | 5.5000 | 6 | 6.5000 | 7 | 7.5000 | 8 | 8.5000 | 9 | 9.5000 | 10 |
 
 2.
 
-**Convert voltage to temperature:**
+![image](https://github.com/user-attachments/assets/a5aa56a9-1ccc-4d0c-ac14-fb1d56ce5d8e)
 
-The output of LM50 is analog, which can be converted to temperature using the following equation:
-
-$$V_out=10 mV/(°C) ×T°C+500mV$$
-
-Therefore, the temperature (T) is calculated as follows:
-
-$$T = (V_out-500mV)/(10mV/(°C))$$
-
-
-### Microcontroller:
-![image](https://github.com/user-attachments/assets/f8f03242-136c-4a2e-902d-b9648a0359b9)
-
-### Proteus:
-![image](https://github.com/user-attachments/assets/97ad6f90-c59e-4aac-ba70-b7ff14987607)
-
-### Output:
-![image](https://github.com/user-attachments/assets/87f25461-c8a9-4ef6-883e-257f31cf4fb4)
-![image](https://github.com/user-attachments/assets/50cb9a87-94e1-4784-9071-a7450f7344fc)
-![image](https://github.com/user-attachments/assets/b646db0d-9850-45e8-afc9-8659fe8e08b5)
+The equation and its coefficients are written on the lower right side of the image.
 
 3.
-Microcontroller accuracy with 12 bits of data:
+We considered the working range of the sensor from 2 to 10 mm, because it is almost linear in this range.
 
-Our voltage range is 80 volts, which the microcontroller can display with 4096 bits.
+![image](https://github.com/user-attachments/assets/1aaa9cad-40fd-4858-ab67-bb8efcb7a581)
+![image](https://github.com/user-attachments/assets/054bc69d-cdd2-493c-9e5c-cd9f5cdee22e)
 
-$$80/4096= 0.01953125$$
-
-This resolution value is greater than the resolution of the sensor, so we are limited by the sensor first and then by the microcontroller.
-
-***
-# 2. Setting up NTC thermistor 
-### _First, try to find the voltage output of the sensor for different inputs (if necessary, you must implement the improvement circuits related to the sensor) and report it as a table lookup. Then, try to find the relationship between voltage and temperature with the help of cftool._
-### _In the working range of the sensor, try to select an area that is relatively linear, and by changing the improvement circuit, make this area be mapped between 0 and 5 volts. Next, read this voltage with the help of the microcontroller and display the temperature with 2 decimal places on the LCD with the obtained relationship between voltage and temperature._
-
-**Lookup Table:**
-
-| Volt | 4.96 | 4.93 | 4.87 | 4.83 | 4.77 | 4.7  | 4.6  | 4.49 | 4.35 | 4.12 | 3.88 | 3.7  | 3.41 | 3.2  | 2.89 | 2.69 | 2.43 | 2.23 |
-|------|------|------|------|------|------|------|------|------|------|------|------|------|------|------|------|------|------|------|
-| Temp | -50  | -40  | -30  | -25  | -20  | -15  | -10  | -5   | 0    | 7    | 13   | 17   | 23   | 27   | 33   | 37   | 42   | 46   |
-
-| 2.04 | 1.81 | 1.6  | 1.42 | 1.25 | 1.1  | 0.89 | 0.74 | 0.64 | 0.53 | 0.44 | 0.35 | 0.27 | 0.21 | 0.17 |
-|------|------|------|------|------|------|------|------|------|------|------|------|------|------|------|
-| 50   | 55   | 60   | 65   | 70   | 75   | 83   | 90   | 96   | 103  | 110  | 120  | 130  | 140  | 150  |
+4.
+The accuracy of our measurement is 0.01 because it is possible to display up to two decimal places.
 
 
-**Voltage diagram according to temperature:**
-![image](https://github.com/user-attachments/assets/ad4dc0b2-b468-4cc1-8149-9601014778d9)
-
-It is almost linear from 10 degrees to 70 degrees.
-
-We need a non-inverting op-amp to be able to do the mapping:
-
-![image](https://github.com/user-attachments/assets/576f90e3-5337-4834-a302-e17622cff580)
-
-$$Av=1+R_2/R_1$$ 
-
-The voltage at a temperature of 10 degrees is approximately 1.25 volts.
-
-The voltage at a temperature of 70 degrees is almost 4 volts.
-
-So:
-
-$$Av=5/(4-1.25)=1+R_2/R_1 ⟹R_2/R_1 =  0.818181$$
-
-$$R_1=10KΩ  ,   R_2=8.18181KΩ$$
-
-Now we also need a differential op-amp to remove the DC offset and bring the voltage from 2 to 7 volts to 0 to 5 volts:
-
-Final shape:
-
-![image](https://github.com/user-attachments/assets/6119bb9d-cbb4-4de7-a29f-24f4a089468f)
-
-**Output:**
-
-![image](https://github.com/user-attachments/assets/d2143c69-d273-47c3-a898-cf073ba00ef5)
-![image](https://github.com/user-attachments/assets/e01c7cbd-3027-4a65-a8d3-32d9b3b6b471)
-
-***
